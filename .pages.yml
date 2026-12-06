@@ -1,63 +1,411 @@
-# Site configuration.
-# Content is edited in Pages CMS (https://app.pagescms.org).
-# Title, footer name, description and colour scheme are also editable there,
-# under "Site title and colours". Change the rest only if you know Jekyll.
+# Pages CMS configuration: defines the admin forms at https://app.pagescms.org
+# Every editable part of the website is listed below.
 
-title: "Zarely L. Moreno"
-name: "Zarely L. Moreno"
-description: "Engineering portfolio of Zarely L. Moreno."
-minimal_mistakes_skin: "air"
+media:
+  - name: images
+    label: Images
+    input: assets/images
+    output: /assets/images
+    categories: [image]
+    rename: safe
+  - name: documents
+    label: Documents (PDF)
+    input: assets/documents
+    output: /assets/documents
+    extensions: [pdf]
+    rename: safe
 
-remote_theme: "mmistakes/minimal-mistakes@4.28.1"
-locale: "en-US"
-title_separator: "|"
-url: "https://zarelymoreno.github.io"
-baseurl: ""
-repository: "zarelymoreno/zarelymoreno.github.io"
-author: zarely
-search: true
-breadcrumbs: false
-markdown: kramdown
-permalink: /:categories/:title/
+settings:
+  content:
+    merge: true
 
-include:
-  - _pages
-exclude:
-  - README.md
-  - Gemfile
-  - Gemfile.lock
+content:
+  # ---------------------------------------------------------------- Projects
+  - name: projects
+    label: Projects
+    type: collection
+    path: _portfolio
+    filename: "{primary}.md"
+    view:
+      fields: [title, published, featured, order]
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: published
+        label: Show on the website
+        description: Turn off to hide this project without deleting it.
+        type: boolean
+        default: false
+      - name: featured
+        label: Feature on the home page
+        type: boolean
+        default: false
+      - name: order
+        label: Position (1 = first)
+        description: Projects are listed from the lowest number to the highest.
+        type: number
+        default: 10
+      - name: cover
+        label: Cover image
+        description: Shown on project cards, on the home page and at the top of the project page.
+        type: image
+        options:
+          media: images
+      - name: cover_alt
+        label: Cover image description
+        description: A few words describing the image (for accessibility).
+        type: string
+      - name: excerpt
+        label: Short summary
+        description: One or two sentences shown on project cards.
+        type: text
+      - name: project_categories
+        label: Categories
+        description: Manage the list of categories under "Project categories".
+        type: reference
+        options:
+          collection: categories
+          value: "{fields.name}"
+          label: "{fields.name}"
+          multiple: true
+      - name: project_type
+        label: Project type
+        description: For example, Academic design project or Professional project.
+        type: string
+      - name: organization
+        label: University or company
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: period
+        label: Dates
+        description: For example, Spring 2026.
+        type: string
+      - name: team
+        label: Team
+        description: Leave empty for individual work.
+        type: string
+      - name: my_role
+        label: My role
+        type: text
+      - name: software
+        label: Software used
+        type: string
+        list: true
+      - name: methods
+        label: Methods and standards
+        type: string
+        list: true
+      - name: key_results
+        label: Key results
+        type: string
+        list: true
+      - name: gallery
+        label: Photos and figures
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{caption}"
+        fields:
+          - name: image
+            label: Image
+            type: image
+            options:
+              media: images
+          - name: caption
+            label: Caption
+            type: string
+      - name: documents
+        label: Documents (approved PDFs only)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Link text
+            type: string
+          - name: file
+            label: PDF file
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+      - name: layout
+        type: string
+        default: project
+        hidden: true
+      - name: body
+        label: Project description
+        type: rich-text
+        options:
+          media: images
 
-atom_feed:
-  hide: true
+  # ------------------------------------------------------ Project categories
+  - name: categories
+    label: Project categories
+    type: collection
+    path: _project_categories
+    filename: "{primary}.md"
+    view:
+      fields: [name, order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Category name
+        type: string
+        required: true
+      - name: order
+        label: Position in the filter buttons (1 = first)
+        type: number
+      - name: description
+        label: Description
+        type: text
 
-plugins:
-  - jekyll-sitemap
-  - jekyll-feed
-  - jekyll-include-cache
+  # ------------------------------------------------- Profile and contact
+  - name: profile
+    label: Profile, biography and contact
+    type: file
+    path: _data/authors.yml
+    fields:
+      - name: zarely
+        label: Profile
+        type: object
+        fields:
+          - name: name
+            label: Full name
+            type: string
+          - name: headline
+            label: Professional title
+            type: string
+          - name: avatar
+            label: Profile photo
+            type: image
+            options:
+              media: images
+          - name: bio
+            label: Short bio (left sidebar)
+            type: text
+          - name: long_bio
+            label: Biography (About page)
+            type: rich-text
+          - name: location
+            label: Location
+            type: string
+          - name: email
+            label: Email
+            type: string
+          - name: phone
+            label: Phone (leave empty to hide)
+            type: string
+          - name: resume
+            label: Résumé (PDF)
+            description: Upload a new PDF here to replace the résumé everywhere on the website.
+            type: file
+            options:
+              media: documents
+              extensions: [pdf]
+          - name: links
+            label: Links (LinkedIn, ORCID, ...)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Link text
+                type: string
+              - name: url
+                label: Web address
+                type: string
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values:
+                    - { value: "fab fa-fw fa-linkedin", label: "LinkedIn" }
+                    - { value: "fab fa-fw fa-github", label: "GitHub" }
+                    - { value: "fab fa-fw fa-orcid", label: "ORCID" }
+                    - { value: "fab fa-fw fa-researchgate", label: "ResearchGate" }
+                    - { value: "fas fa-fw fa-graduation-cap", label: "Academic profile" }
+                    - { value: "fas fa-fw fa-link", label: "Website" }
 
-collections:
-  portfolio:
-    output: true
-    permalink: /projects/:path/
-  project_categories:
-    output: false
+  # -------------------------------------------------------------- Experience
+  - name: experience
+    label: Experience
+    type: file
+    path: _data/experience.yml
+    fields:
+      - name: jobs
+        label: Positions (put the most recent first)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}, {organization}"
+        fields:
+          - name: title
+            label: Job title
+            type: string
+          - name: organization
+            label: Company or organization
+            type: string
+          - name: location
+            label: Location
+            type: string
+          - name: start
+            label: Start (for example, June 2026)
+            type: string
+          - name: end
+            label: End (for example, Present)
+            type: string
+          - name: show
+            label: Show on the website
+            type: boolean
+            default: true
+          - name: highlights
+            label: Bullet points
+            type: string
+            list: true
 
-defaults:
-  - scope:
-      path: ""
-    values:
-      author: zarely
-  - scope:
-      path: "_pages"
-      type: pages
-    values:
-      layout: single
-      author_profile: true
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: project
-      author_profile: false
-      classes: "wide no-sidebar"
-      share: false
+  # --------------------------------------------------------------- Education
+  - name: education
+    label: Education
+    type: file
+    path: _data/education.yml
+    fields:
+      - name: degrees
+        label: Degrees (put the most recent first)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{degree}"
+        fields:
+          - name: degree
+            label: Degree
+            type: string
+          - name: institution
+            label: University
+            type: string
+          - name: location
+            label: Location
+            type: string
+          - name: date
+            label: Date (for example, May 2026)
+            type: string
+          - name: details
+            label: Details (advisor, thesis, honors)
+            type: text
+          - name: show
+            label: Show on the website
+            type: boolean
+            default: true
+
+  # ---------------------------------------------------------- Certifications
+  - name: certifications
+    label: Certifications
+    type: file
+    path: _data/certifications.yml
+    fields:
+      - name: certificates
+        label: Certifications and licenses
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: issuer
+            label: Issued by
+            type: string
+          - name: date
+            label: Date
+            type: string
+          - name: link
+            label: Verification link (optional)
+            type: string
+          - name: show
+            label: Show on the website
+            type: boolean
+            default: true
+
+  # ------------------------------------------------- Home page and settings
+  - name: settings
+    label: Home page and site settings
+    type: file
+    path: _data/settings.yml
+    fields:
+      - name: announcement
+        label: Notice on the home page
+        description: Leave empty to hide it.
+        type: text
+      - name: hide_from_search_engines
+        label: Hide the website from search engines
+        description: Keep this on while the website is being prepared.
+        type: boolean
+      - name: home_title
+        label: Home page title
+        type: string
+      - name: home_subtitle
+        label: Home page subtitle
+        type: string
+      - name: home_intro
+        label: Home page introduction
+        type: text
+      - name: home_background_image
+        label: Home page background photo (optional)
+        type: image
+        options:
+          media: images
+      - name: home_background_color
+        label: Home page background colour (used when there is no photo)
+        description: "A colour code, for example #1f3a4d."
+        type: string
+      - name: featured_title
+        label: Featured projects heading
+        type: string
+      - name: featured_count
+        label: Number of featured projects on the home page
+        type: number
+      - name: show_resume_button
+        label: Show the "Download résumé" button on the home page
+        type: boolean
+      - name: favicon
+        label: Browser tab icon (small square image)
+        type: image
+        options:
+          media: images
+
+  # ------------------------------------------------- Site title and colours
+  - name: site
+    label: Site title and colours
+    type: file
+    path: _config.yml
+    fields:
+      - name: title
+        label: Site title (top bar)
+        type: string
+      - name: name
+        label: Name in the footer
+        type: string
+      - name: description
+        label: Site description (for search engines)
+        type: text
+      - name: minimal_mistakes_skin
+        label: Colour scheme
+        type: select
+        options:
+          values: [default, air, aqua, contrast, dark, dirt, mint, neon, plum, sunrise]
