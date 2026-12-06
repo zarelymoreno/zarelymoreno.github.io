@@ -1,0 +1,63 @@
+# Site configuration.
+# Content is edited in Pages CMS (https://app.pagescms.org).
+# Title, footer name, description and colour scheme are also editable there,
+# under "Site title and colours". Change the rest only if you know Jekyll.
+
+title: "Zarely L. Moreno"
+name: "Zarely L. Moreno"
+description: "Engineering portfolio of Zarely L. Moreno."
+minimal_mistakes_skin: "air"
+
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
+locale: "en-US"
+title_separator: "|"
+url: "https://zarelymoreno.github.io"
+baseurl: ""
+repository: "zarelymoreno/zarelymoreno.github.io"
+author: zarely
+search: true
+breadcrumbs: false
+markdown: kramdown
+permalink: /:categories/:title/
+
+include:
+  - _pages
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+
+atom_feed:
+  hide: true
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-include-cache
+
+collections:
+  portfolio:
+    output: true
+    permalink: /projects/:path/
+  project_categories:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      author: zarely
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: project
+      author_profile: false
+      classes: "wide no-sidebar"
+      share: false
