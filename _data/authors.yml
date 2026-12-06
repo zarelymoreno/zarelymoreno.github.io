@@ -1,0 +1,14 @@
+zarely:
+  name: "Zarely L. Moreno"
+  headline: "Geotechnical Engineer"
+  avatar: "/assets/images/profile/profile-placeholder.png"
+  bio: "Sample short bio. Edit it in the admin panel under Profile, biography and contact."
+  long_bio: "This is a **sample biography**. Replace it in the admin panel under *Profile, biography and contact*.\n\nA second paragraph can describe specialties, interests or career goals."
+  location: "City, State"
+  email: "name@example.com"
+  phone: ""
+  resume: "/assets/documents/sample-resume.pdf"
+  links:
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/"
+      icon: "fab fa-fw fa-linkedin"

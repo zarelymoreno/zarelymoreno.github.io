@@ -1,0 +1,13 @@
+degrees:
+  - degree: "M.S., Sample Field"
+    institution: "Sample University"
+    location: "City, State"
+    date: "2026"
+    details: "Sample detail, for example the thesis title or advisor."
+    show: true
+  - degree: "B.S., Sample Field"
+    institution: "Sample University"
+    location: "City, State"
+    date: "2023"
+    details: ""
+    show: true

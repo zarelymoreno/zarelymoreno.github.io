@@ -1,0 +1,17 @@
+{%- capture facts -%}
+  {%- if page.project_type and page.project_type != "" -%}<li><strong>Type:</strong> {{ page.project_type }}</li>{%- endif -%}
+  {%- if page.organization and page.organization != "" -%}<li><strong>Organization:</strong> {{ page.organization }}</li>{%- endif -%}
+  {%- if page.location and page.location != "" -%}<li><strong>Location:</strong> {{ page.location }}</li>{%- endif -%}
+  {%- if page.period and page.period != "" -%}<li><strong>Dates:</strong> {{ page.period }}</li>{%- endif -%}
+  {%- if page.team and page.team != "" -%}<li><strong>Team:</strong> {{ page.team }}</li>{%- endif -%}
+  {%- if page.my_role and page.my_role != "" -%}<li><strong>My role:</strong> {{ page.my_role }}</li>{%- endif -%}
+  {%- if page.project_categories and page.project_categories.size > 0 -%}<li><strong>Categories:</strong> {{ page.project_categories | join: ", " }}</li>{%- endif -%}
+  {%- if page.software and page.software.size > 0 -%}<li><strong>Software:</strong> {{ page.software | join: ", " }}</li>{%- endif -%}
+  {%- if page.methods and page.methods.size > 0 -%}<li><strong>Methods and standards:</strong> {{ page.methods | join: "; " }}</li>{%- endif -%}
+{%- endcapture -%}
+{%- assign facts_check = facts | strip -%}
+{%- if facts_check != "" -%}
+<div class="notice--info project-facts">
+  <ul>{{ facts }}</ul>
+</div>
+{%- endif -%}

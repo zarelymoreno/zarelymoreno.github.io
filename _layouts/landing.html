@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- assign s = site.data.settings -%}
+{% include landing-hero.html %}
+
+<div id="main" role="main">
+  <article class="splash" itemscope itemtype="https://schema.org/CreativeWork">
+    <section class="page__content" itemprop="text">
+      {%- if s.announcement and s.announcement != "" -%}
+      <p class="notice--warning site-announcement">{{ s.announcement }}</p>
+      {%- endif -%}
+      {{ content }}
+      {% include featured-projects.html %}
+    </section>
+  </article>
+</div>

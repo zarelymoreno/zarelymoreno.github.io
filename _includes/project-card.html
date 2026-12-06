@@ -1,0 +1,20 @@
+{%- assign p = include.project -%}
+{%- capture cat_slugs -%}{% for c in p.project_categories %}{{ c | slugify }} {% endfor %}{%- endcapture -%}
+<article class="project-card" data-categories="{{ cat_slugs | strip }}">
+  <a class="project-card__link" href="{{ p.url | relative_url }}">
+    <div class="project-card__image">
+      {%- if p.cover and p.cover != "" %}
+      <img src="{{ p.cover | relative_url }}" alt="{{ p.cover_alt | default: p.title | escape }}" loading="lazy">
+      {%- endif %}
+    </div>
+    <div class="project-card__body">
+      <h3 class="project-card__title">{{ p.title }}</h3>
+      {%- if p.excerpt %}
+      <p class="project-card__excerpt">{{ p.excerpt | strip_html | strip_newlines | truncate: 170 }}</p>
+      {%- endif %}
+      {%- if p.project_categories and p.project_categories.size > 0 %}
+      <p class="project-card__tags">{% for c in p.project_categories %}<span class="project-tag">{{ c }}</span>{% endfor %}</p>
+      {%- endif %}
+    </div>
+  </a>
+</article>

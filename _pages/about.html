@@ -1,0 +1,31 @@
+---
+title: "About"
+permalink: /about/
+---
+{%- assign author = site.data.authors[site.author] -%}
+{%- if author.headline and author.headline != "" %}
+<p class="page__lead">{{ author.headline }}</p>
+{%- endif %}
+{%- if author.long_bio and author.long_bio != "" %}
+<div class="about-bio">{{ author.long_bio | markdownify }}</div>
+{%- endif %}
+
+<h2 id="contact">Contact</h2>
+<ul class="contact-list">
+  {%- if author.email and author.email != "" %}
+  <li><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> <a href="mailto:{{ author.email }}">{{ author.email }}</a></li>
+  {%- endif %}
+  {%- if author.phone and author.phone != "" %}
+  <li><i class="fas fa-fw fa-phone" aria-hidden="true"></i> <a href="tel:{{ author.phone | remove: ' ' }}">{{ author.phone }}</a></li>
+  {%- endif %}
+  {%- if author.location and author.location != "" %}
+  <li><i class="fas fa-fw fa-location-dot" aria-hidden="true"></i> {{ author.location }}</li>
+  {%- endif %}
+  {%- for link in author.links %}{% if link.url and link.url != "" %}
+  <li><i class="{{ link.icon | default: 'fas fa-fw fa-link' }}" aria-hidden="true"></i> <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label | default: link.url }}</a></li>
+  {%- endif %}{% endfor %}
+</ul>
+
+{%- if author.resume and author.resume != "" %}
+<p><a class="btn btn--primary" href="{{ author.resume | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i> Download résumé (PDF)</a></p>
+{%- endif %}

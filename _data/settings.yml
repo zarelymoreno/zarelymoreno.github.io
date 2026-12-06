@@ -1,0 +1,11 @@
+announcement: "This website is under construction. Everything shown is sample content."
+hide_from_search_engines: true
+home_title: "Zarely L. Moreno"
+home_subtitle: "Geotechnical Engineer"
+home_intro: "Sample introduction. Edit it in the admin panel under Home page and site settings."
+home_background_image: ""
+home_background_color: "#1f3a4d"
+featured_title: "Featured projects"
+featured_count: 3
+show_resume_button: true
+favicon: "/assets/images/profile/favicon.png"

@@ -1,0 +1,8 @@
+{%- assign s = site.data.settings -%}
+{%- if s.favicon and s.favicon != "" %}
+<link rel="icon" type="image/png" href="{{ s.favicon | relative_url }}">
+<link rel="apple-touch-icon" href="{{ s.favicon | relative_url }}">
+{%- endif %}
+{%- if s.hide_from_search_engines %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}

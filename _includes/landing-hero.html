@@ -1,0 +1,20 @@
+{%- assign s = site.data.settings -%}
+{%- assign author = site.data.authors[site.author] -%}
+{%- assign bg_color = s.home_background_color | default: "#1f3a4d" -%}
+<div class="page__hero--overlay landing-hero" style="background-color: {{ bg_color }};{% if s.home_background_image and s.home_background_image != '' %} background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('{{ s.home_background_image | relative_url }}');{% endif %}">
+  <div class="wrapper">
+    <h1 id="page-title" class="page__title">{{ s.home_title | default: site.title }}</h1>
+    {%- if s.home_subtitle and s.home_subtitle != "" %}
+    <p class="page__lead landing-hero__subtitle">{{ s.home_subtitle }}</p>
+    {%- endif %}
+    {%- if s.home_intro and s.home_intro != "" %}
+    <p class="landing-hero__intro">{{ s.home_intro }}</p>
+    {%- endif %}
+    <p class="landing-hero__actions">
+      <a href="{{ '/projects/' | relative_url }}" class="btn btn--light-outline btn--large">View projects</a>
+      {%- if s.show_resume_button != false and author.resume and author.resume != "" %}
+      <a href="{{ author.resume | relative_url }}" class="btn btn--light-outline btn--large" target="_blank" rel="noopener">Download résumé</a>
+      {%- endif %}
+    </p>
+  </div>
+</div>

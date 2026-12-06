@@ -1,0 +1,53 @@
+---
+title: "Experience"
+permalink: /experience/
+---
+{%- assign author = site.data.authors[site.author] -%}
+{%- if author.resume and author.resume != "" %}
+<p><a class="btn btn--primary" href="{{ author.resume | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i> Download résumé (PDF)</a></p>
+{%- endif %}
+
+{%- assign jobs = site.data.experience.jobs | where_exp: "j", "j.show != false" %}
+{%- if jobs.size > 0 %}
+<h2 id="experience">Professional experience</h2>
+{%- for job in jobs %}
+{%- assign meta = "" | split: "" -%}
+{%- if job.location and job.location != "" -%}{%- assign meta = meta | push: job.location -%}{%- endif -%}
+{%- capture dates -%}{{ job.start }}{% if job.end and job.end != "" %} – {{ job.end }}{% endif %}{%- endcapture -%}
+{%- assign dates = dates | strip -%}
+{%- if dates != "" -%}{%- assign meta = meta | push: dates -%}{%- endif %}
+<div class="cv-item">
+  <h3 class="cv-item__title">{{ job.title }}{% if job.organization and job.organization != "" %} <span class="cv-item__org">· {{ job.organization }}</span>{% endif %}</h3>
+  {%- if meta.size > 0 %}<p class="cv-item__meta">{{ meta | join: " · " }}</p>{% endif %}
+  {%- if job.highlights and job.highlights.size > 0 %}
+  <ul>{% for h in job.highlights %}{% if h and h != "" %}<li>{{ h }}</li>{% endif %}{% endfor %}</ul>
+  {%- endif %}
+</div>
+{%- endfor %}
+{%- endif %}
+
+{%- assign degrees = site.data.education.degrees | where_exp: "d", "d.show != false" %}
+{%- if degrees.size > 0 %}
+<h2 id="education">Education</h2>
+{%- for d in degrees %}
+{%- assign meta = "" | split: "" -%}
+{%- if d.institution and d.institution != "" -%}{%- assign meta = meta | push: d.institution -%}{%- endif -%}
+{%- if d.location and d.location != "" -%}{%- assign meta = meta | push: d.location -%}{%- endif -%}
+{%- if d.date and d.date != "" -%}{%- assign meta = meta | push: d.date -%}{%- endif %}
+<div class="cv-item">
+  <h3 class="cv-item__title">{{ d.degree }}</h3>
+  {%- if meta.size > 0 %}<p class="cv-item__meta">{{ meta | join: " · " }}</p>{% endif %}
+  {%- if d.details and d.details != "" %}<p>{{ d.details }}</p>{% endif %}
+</div>
+{%- endfor %}
+{%- endif %}
+
+{%- assign certs = site.data.certifications.certificates | where_exp: "c", "c.show != false" %}
+{%- if certs.size > 0 %}
+<h2 id="certifications">Certifications</h2>
+<ul class="cv-certs">
+  {%- for c in certs %}
+  <li>{% if c.link and c.link != "" %}<a href="{{ c.link }}" target="_blank" rel="noopener">{{ c.name }}</a>{% else %}<strong>{{ c.name }}</strong>{% endif %}{% if c.issuer and c.issuer != "" %}, {{ c.issuer }}{% endif %}{% if c.date and c.date != "" %} ({{ c.date }}){% endif %}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}

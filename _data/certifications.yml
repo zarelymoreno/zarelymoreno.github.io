@@ -1,0 +1,6 @@
+certificates:
+  - name: "Sample Certification"
+    issuer: "Sample Issuing Organization"
+    date: "2025"
+    link: ""
+    show: true

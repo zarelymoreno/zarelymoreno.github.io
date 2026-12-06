@@ -1,0 +1,26 @@
+---
+layout: single
+---
+{%- if page.cover and page.cover != "" %}
+<figure class="project-cover">
+  <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">
+</figure>
+{%- endif %}
+
+{% include project-facts.html %}
+
+{{ content }}
+
+{%- if page.key_results and page.key_results.size > 0 %}
+<h2 id="key-results">Key results</h2>
+<ul class="project-results">
+  {%- for r in page.key_results %}{% if r and r != "" %}
+  <li>{{ r }}</li>
+  {%- endif %}{% endfor %}
+</ul>
+{%- endif %}
+
+{% include project-gallery.html %}
+{% include project-documents.html %}
+
+<p class="project-back"><a href="{{ '/projects/' | relative_url }}" class="btn btn--inverse">&larr; All projects</a></p>

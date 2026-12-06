@@ -1,0 +1,12 @@
+{%- assign s = site.data.settings -%}
+{%- assign featured = site.portfolio | where: "featured", true | sort: "order", "last" -%}
+{%- assign max_featured = s.featured_count | default: 3 -%}
+{%- if featured.size > 0 %}
+<h2 class="section-title">{{ s.featured_title | default: "Featured projects" }}</h2>
+<div class="project-grid">
+  {%- for project in featured limit: max_featured %}
+  {% include project-card.html project=project %}
+  {%- endfor %}
+</div>
+<p class="section-more"><a href="{{ '/projects/' | relative_url }}" class="btn btn--primary">All projects</a></p>
+{%- endif %}

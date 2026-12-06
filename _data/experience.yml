@@ -1,0 +1,18 @@
+jobs:
+  - title: "Geotechnical Engineer"
+    organization: "Sample Engineering Company"
+    location: "City, State"
+    start: "2026"
+    end: "Present"
+    show: true
+    highlights:
+      - "Sample bullet point. Replace it in the admin panel under Experience."
+      - "Another sample bullet point."
+  - title: "Engineering Intern"
+    organization: "Sample Construction Company"
+    location: "City, Country"
+    start: "2022"
+    end: "2023"
+    show: true
+    highlights:
+      - "Sample bullet point."

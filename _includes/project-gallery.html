@@ -1,0 +1,11 @@
+{%- if page.gallery and page.gallery.size > 0 %}
+<h2 id="gallery">Photos and figures</h2>
+<div class="project-gallery">
+  {%- for g in page.gallery %}{% if g.image and g.image != "" %}
+  <figure>
+    <a href="{{ g.image | relative_url }}" target="_blank" rel="noopener"><img src="{{ g.image | relative_url }}" alt="{{ g.caption | default: page.title | escape }}" loading="lazy"></a>
+    {%- if g.caption and g.caption != "" %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}{% endfor %}
+</div>
+{%- endif %}
